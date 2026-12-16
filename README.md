@@ -1,7 +1,8 @@
-# agent-checkpoint-resume
+# Checkpointing and resuming agent runs
 
-A pure-stdlib demonstration of why crashed AI agents cannot simply be
-restarted the way databases are — and how checkpoint-and-resume fixes it.
+Simulate a crash during an agent run and resume from a saved checkpoint.
+The example uses the Python standard library to show which state must
+survive an interruption.
 
 ## The problem: decision drift
 
@@ -42,17 +43,7 @@ whose runtime supports pausing/resuming agents with their full context.
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    R[records.py<br/>synthetic batch] --> A[ResumableAgent]
-    L[SimulatedLLM<br/>session-seeded judgments] --> A
-    A -->|day 1: normalize| S1[interpreted dates + reasoning log]
-    S1 -->|day 2: cross-reference| S2[monthly statement buckets]
-    S2 -->|day 3: detect anomalies| S3[anomaly report]
-    A -->|after every step| CK[(JSON checkpoint)]
-    CK -->|resume: reload decisions verbatim| A
-    X[CrashError on day 3] -.interrupts.-> A
-```
+![Checkpointing and resuming agent runs · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
